@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.zip
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
+/study.html
+/study_files/
+.DS_Store

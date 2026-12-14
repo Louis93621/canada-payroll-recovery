@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore ten years of Canadian payroll employment across industries, provinces and territories, and reproduce a 2024 course study with Statistics Canada data.">
+<title>Canada’s uneven payroll recovery · STAT 184</title>
+<style>@style@</style>
+</head>
+<body>
+<a href="#national" class="skip" data-zh="跳到主要內容">Skip to the study</a>
+<header>
+  <div class="wrap bar">
+    <div class="mast">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0 25 10 30 7 27 21 34 14 35 18 40 17 38 23 40 25 29 31 30 35 21 33 21 40 19 40 19 33 10 35 11 31 0 25 2 23 0 17 5 18 6 14 13 21 10 7 15 10Z"/></svg>
+      <b>Canada at Work</b>
+    </div>
+    <nav>
+      <a href="#national" data-zh="全國">National</a>
+      <a href="#industries" data-zh="產業">Industries</a>
+      <a href="#regions" data-zh="地區">Regions</a>
+      <a href="#methods" data-zh="研究方法">Methods</a>
+    </nav>
+    <div class="actions">
+      <button type="button" id="language" lang="zh-Hant">繁體中文</button>
+      <button type="button" id="print" aria-label="Print" data-label="列印"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg><span data-zh="列印">Print</span></button>
+    </div>
+    <span class="paper">STAT 184 &nbsp; / &nbsp; 2015–2024</span>
+  </div>
+</header>
+<main class="wrap">
+<noscript>This interactive study needs JavaScript. The companion PDF contains the default views.</noscript>
+<section id="national">
+  <div class="kicker"><span>STAT 184</span><span data-zh="加拿大受薪就業研究">Payroll employment</span>2015–2024</div>
+  <h1><span data-zh="加拿大就業復甦，&#8203;產業步調不一">Canada’s uneven payroll recovery</span><i>.</i></h1>
+  <p class="deck"><span data-zh="到 2024 年底，加拿大比 2020 年 2 月多了約 120 萬個受薪職位。">By December 2024, Canada had 1.2 million more payroll jobs than in February 2020.</span> <span data-zh="住宿與餐飲業卻仍少了 37,970 個。">Accommodation and food services were still 37,970 jobs short.</span></p>
+  <div class="figure">
+    <div class="plot">
+      <div class="fig-head">
+        <div>
+          <h2 data-zh="受薪就業指數">Payroll employment index</h2>
+          <p class="minor" data-zh="每月資料，以 2020 年 2 月為 100">Monthly · February 2020 = 100</p>
+        </div>
+        <div class="switch" id="span">
+          <button type="button" value="0" aria-pressed="false">2015–24</button>
+          <button type="button" value="48" aria-pressed="true">2019–24</button>
+        </div>
+      </div>
+      <div id="graph"></div>
+      <div class="scrub">
+        <label for="month" data-zh="選取月份">Inspect month</label>
+        <input id="month" type="range" min="48" max="119" value="119" step="1">
+        <output for="month" id="stamp"></output>
+      </div>
+    </div>
+    <aside class="tracker">
+      <div class="tracker-top">
+        <h3 id="selected"></h3>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Previous month" data-label="上個月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" id="next" aria-label="Next month" data-label="下個月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="minor" data-zh="職位數及相較 2020 年 2 月的變動">Jobs and change since February 2020</div>
+      <div id="readout" aria-live="polite" aria-atomic="true"></div>
+      <button type="button" id="jump"></button>
+    </aside>
+  </div>
+  <div class="under">
+    <p class="minor" data-zh="資料來源為加拿大統計局表 14-10-0223-01，採用官方季節調整序列。">Source · Statistics Canada, table 14-10-0223-01, seasonally adjusted series as published.</p>
+    <button type="button" id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="下載圖表資料 CSV">Chart data CSV</span></button>
+  </div>
+  <div class="story">
+    <h2 data-zh="只看一個月，可能太早下結論">One month can mislead</h2>
+    <p data-zh="2021 年 12 月，全國受薪職位首次超過基準，多了 6,329 個。隔月卻又少了 6,389 個。若只看小數第一位，這兩個月的指數都是 100.0。要連續三個月達標，得等到 2022 年 2 月至 4 月。">In December 2021, national payrolls cleared the benchmark by 6,329 jobs. In January they fell 6,389 short. Both readings round to 100.0 on the index. February through April 2022 marked the first three consecutive months back above the line.</p>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="kicker"><span>02</span><span data-zh="產業比較">Industries</span>Canada</div>
+  <h2 data-zh="何時才算恢復？">When does a recovery count?</h2>
+  <p class="intro" data-zh="從各產業在 2020 年 3 至 12 月間的低點往後找，記下首次連續達到基準的起始月。更換基準或連續月數，觀察同一批職位資料如何得到不同的答案。">Starting after each industry’s low between March and December 2020, find the first run of months at or above the benchmark. See how the starting date depends on the benchmark and the length of the run.</p>
+  <div class="controls">
+    <label><span data-zh="比較基準">Benchmark</span>
+      <select id="base"><option value="feb2020" data-zh="2020 年 2 月">February 2020</option><option value="avg2019" data-zh="2019 年平均">2019 average</option></select>
+    </label>
+    <label><span data-zh="連續達標">Consecutive months</span>
+      <select id="run"><option value="first">1</option><option value="sustained" selected>3</option><option value="six_months">6</option></select>
+    </label>
+  </div>
+  <p class="paper" id="rules"></p>
+  <table id="paths">
+    <caption class="sr" data-zh="產業低點、復甦起點及期末變化">Trough, recovery and final changes by industry</caption>
+    <thead><tr><th data-zh="全國產業">National series</th><th class="spark">2019–24</th><th data-zh="低點變化">Low vs. base</th><th data-zh="起始月">Run begins</th><th class="confirm" data-zh="確認月">Confirmed</th><th data-zh="2024 年底">Dec 2024 vs. base</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="minor"><span class="spark-note" data-zh="各圖刻度相同，虛線代表所選基準。">The charts share a scale. The dashed line marks the benchmark. </span><span data-zh="以未四捨五入的數值判定。產業總計已包含部分細項，請勿將各列相加。">Calculations use unrounded levels. Industry totals overlap their components, so the rows cannot be added together.</span></p>
+  <div class="story"><h3 data-zh="製造業的復甦並不穩定">Manufacturing slipped back</h3><p id="manufacturing"></p></div>
+</section>
+
+<section id="regions">
+  <div class="kicker"><span>03</span><span data-zh="各省及地區">Regions</span>2020–2024</div>
+  <h2 data-zh="全國數字背後的地區差異">A closer look at the provinces and territories</h2>
+  <div class="controls">
+    <label><span data-zh="產業別">Payroll series</span><select id="sector"></select></label>
+  </div>
+  <p class="paper" id="series"></p>
+  <p id="regional-note" class="intro" aria-live="polite"></p>
+  <table id="places">
+    <caption class="sr" data-zh="依變化百分比由大至小排序">Regional changes ranked by percentage change</caption>
+    <thead><tr><th data-zh="省或地區">Province or territory</th><th class="confirm" data-zh="2020 年 2 月">Feb 2020</th><th data-zh="2024 年 12 月">Dec 2024</th><th data-zh="職位增減">Jobs gained or lost</th><th class="bars" aria-label="Position relative to zero" data-label="與零的距離"></th><th data-zh="變化率">Change</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="story"><h3 data-zh="基期大小影響百分比">The starting number matters</h3><p id="context"></p></div>
+</section>
+
+<section id="methods">
+  <div class="kicker"><span>04</span><span data-zh="研究方法">Methods</span>STAT 184</div>
+  <h2 data-zh="重算 2024 年的研究">Revisiting the 2024 study</h2>
+  <p class="intro" data-zh="原始檔案只到 2024 年 9 月，16 個平均值皆可重現至原表的小數第一位。下表比較 2020 年起與 2015 至 2019 年的月平均職位數。先固定後期 57 個月來檢視資料修訂，再補上 2024 年最後三個月。">The original file ended in September 2024. All 16 means match the published table to one decimal place. Compare average monthly payrolls from 2020 onward with 2015–19. Holding the later window at 57 months isolates revisions before adding the last three months of 2024.</p>
+  <table id="vintages">
+    <caption class="sr" data-zh="不同資料版本下兩期平均職位數的百分比變化">Percentage change between period means by data release</caption>
+    <thead><tr><th data-zh="產業別">Industry</th><th data-zh="原始 57 月">Original · 57 mo</th><th data-zh="修訂 57 月">Revised · 57 mo</th><th data-zh="修訂 60 月">Revised · 60 mo</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="minor" data-zh="運輸及倉儲業變化最大。資料修訂使成長率增加 2.40 個百分點，加入第四季則再增加 0.31 個百分點。">Transportation and warehousing changed most. Revisions added 2.40 percentage points to its growth rate. Extending the window added another 0.31 points.</p>
+  <div class="subhead">
+    <h3 data-zh="相鄰月份並非獨立">Adjacent months move together</h3>
+    <label><span data-zh="最大落後月數">Maximum lag in months</span>
+      <select id="lag"><option>6</option><option selected>12</option><option>18</option></select>
+    </label>
+    <span class="paper" id="lags"></span>
+  </div>
+  <p data-zh="比較兩個完整五年期間的月平均職位數。商品生產業與服務業相鄰月份的殘差相關分別為 0.94、0.95。Newey–West 方法考慮月份間的相關性，選用不同落後月數會改變區間。">Compare the two five-year means using all 120 months. Adjacent residuals have correlations of 0.94 for goods and 0.95 for services. Newey–West intervals allow for dependence across months. Their width depends on the lag window.</p>
+  <table id="estimates">
+    <caption class="sr" data-zh="平均每月職位數差與模型估計區間">Average monthly difference in jobs with model intervals</caption>
+    <thead><tr><th data-zh="產業">Series</th><th data-zh="平均差">Mean difference</th><th data-zh="95% 模型區間">95% model interval</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="uncertainty" aria-live="polite"></p>
+  <p class="minor" data-zh="本模型假設各期間均值固定，趨勢與長期相關可能違反假設。區間未包含官方抽樣誤差或資料修訂。以 2020 年 1 月劃分只能描述期間差異，無法推論疫情的因果效應。">Trends and persistent shocks can violate the model’s assumption of a stable mean within each period. Intervals omit survey design and revisions. Splitting the calendar at January 2020 cannot identify a causal effect of the pandemic.</p>
+  <footer>
+    <p data-zh="加拿大受薪就業、薪資與工時調查統計的是受薪職位，不含自營工作者。一人若領兩份薪資，可能計算兩次。採官方季調表，無明顯季節型態者保留原值。">The Survey of Employment, Payrolls and Hours counts filled payroll jobs and excludes self-employment. Someone with two payroll jobs can count twice. Series without a clear seasonal pattern remain unadjusted in the published table.</p>
+    <p><a href="https://www.kaggle.com/datasets/noeyislearning/employment-trends" data-zh="初版資料 · 2024 年 11 月 29 日">Original file · 29 Nov 2024</a> &nbsp; / &nbsp; <a href="https://doi.org/10.25318/1410022301-eng" data-zh="修訂資料 · 2026 年 11 月 26 日">Revised table · 26 Nov 2026</a> &nbsp; / &nbsp; <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence" data-zh="開放授權">Open licence</a></p>
+    <p lang="en">Adapted from Statistics Canada, Table 14-10-0223-01, January 2015 to December 2024. This does not constitute an endorsement by Statistics Canada of this product.</p>
+  </footer>
+</section>
+</main>
+<script type="application/json" id="data">@data@</script>
+<script>@script@</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+data/*.csv text eol=lf
+results/*.csv text eol=lf
+analysis/* text eol=lf
+report/*.html text eol=lf
+report/*.js text eol=lf
+report/*.css text eol=lf
+report/fonts/*.txt text eol=lf
+report/fonts/*.woff2 binary
+docs/*.html text eol=lf
