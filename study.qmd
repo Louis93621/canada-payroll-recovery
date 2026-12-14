@@ -1,0 +1,202 @@
+---
+title: "When did Canadian payroll employment recover?"
+subtitle: "Methods appendix · Monthly employment, 2015–2024"
+lang: en
+format:
+  html:
+    embed-resources: true
+    code-fold: true
+    code-summary: "Show R code"
+    code-copy: false
+    code-overflow: wrap
+    anchor-sections: false
+    include-in-header:
+      text: |
+        <style>
+        body { color: #192e4d; background: #fff; line-height: 1.62; }
+        #title-block-header { border-top: 5px solid #087b82; padding-top: 1.4rem; }
+        h1.title, h2 { color: #192e4d; font-weight: 700; letter-spacing: -.025em; }
+        .subtitle, a, details > summary { color: #06696f; }
+        details > summary { font-size: .9rem; font-weight: 600; }
+        details > summary:focus-visible { outline: 3px solid #c83e2d; }
+        h2 { margin-top: 2.4rem; }
+        table.study { width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; }
+        table.study caption { caption-side: top; color: #40526b; text-align: left; }
+        table.study thead th { background: #192e4d; color: white; vertical-align: middle; }
+        table.study tbody tr:nth-child(even) td { background: #f0f6f7; }
+        .cell-output-display { overflow-x: auto; }
+        @media (max-width: 520px) {
+          table.study { font-size: .8rem; }
+          table.study :is(th, td) { padding: .45rem .16rem; }
+          table.study td:first-child { hyphens: auto; overflow-wrap: anywhere; }
+          pre.sourceCode code, pre.sourceCode code span {
+            white-space: break-spaces !important;
+            overflow-wrap: anywhere !important;
+          }
+        }
+        </style>
+---
+
+```{r}
+#| label: inputs
+#| include: false
+source("analysis/study.R")
+panel <- read_panel("data/study.csv")
+results <- study()
+paths <- subset(results$recovery, reference == "feb2020")
+total <- subset(paths, naics == "00-91N")
+food <- subset(paths, naics == "72")
+
+number <- function(x, digits = 0) {
+  formatC(x, digits = digits, format = "f", big.mark = ",")
+}
+percent <- function(x) paste0(number(x, 2), "%")
+show_table <- function(x, caption) {
+  knitr::kable(x, format = "html", row.names = FALSE, caption = caption,
+               align = c("l", rep("r", ncol(x) - 1L)),
+               table.attr = 'class="study table"')
+}
+```
+
+By December 2024, Canada's industrial aggregate stood **`r percent(total$end_pct)` above** its February 2020 level. Accommodation and food services remained **`r percent(-food$end_pct)` below**. The national total first crossed its benchmark in December 2021. Was that a lasting return?
+
+The Survey of Employment, Payrolls and Hours counts occupied payroll positions. A worker on two payrolls can count twice. The series exclude self-employment. We use Statistics Canada's seasonally adjusted table as published, with `r number(nrow(panel))` monthly observations across `r length(unique(panel$vector))` series. Nine cover Canada and three cover each province and territory. Published aggregates overlap their components, so we never sum the rows.
+
+```{r}
+#| label: show-inputs
+#| ref.label: inputs
+#| eval: false
+#| code-summary: "Show R code for the data and table helpers"
+```
+
+## Compare the paths
+
+Divide each series by its own February 2020 count and multiply by 100. This puts sectors of different sizes on the same scale. An index of 80 means payroll employment was 20% below the reference month.
+
+```{r}
+#| label: paths
+#| code-summary: "Show R code for the indexed paths"
+#| fig-width: 8
+#| fig-height: 4.4
+#| fig-dpi: 160
+#| fig-alt: "All three series fall in spring 2020. Health care returns to 100 first and ends near 115. The national aggregate ends near 107. Accommodation and food falls to 43 and ends near 97."
+codes <- c("00-91N", "62", "72")
+labels <- c("All industries", "Health care", "Lodging & food")
+months_shown <- months[months >= "2020-02"]
+index <- vapply(codes, function(code) {
+  d <- subset(panel, geo == "Canada" & naics == code & month >= "2020-02")
+  stopifnot(identical(d$month, months_shown))
+  100 * d$employees / d$employees[1]
+}, numeric(length(months_shown)))
+
+draw_paths <- function(index) {
+  old <- par(mar = c(2.6, 2.8, 2.2, .2), las = 1, family = "sans",
+             fg = "#192e4d", col.axis = "#192e4d", xaxs = "i", yaxs = "i")
+  on.exit(par(old))
+  n <- nrow(index)
+  ink <- c("#192e4d", "#087b82", "#c83e2d")
+  ticks <- seq(40, 120, 20)
+  plot.new()
+  plot.window(xlim = c(1, n + 20), ylim = c(38, 122))
+  segments(1, ticks, n, ticks, col = "#d7e1e9")
+  segments(1, 100, n, 100, col = "#506277", lty = 3)
+  axis(2, ticks, tick = FALSE, line = -.6)
+  years <- which(substr(months_shown, 6, 7) == "01")
+  axis(1, c(1, years), c("Feb 2020", substr(months_shown[years], 1, 4)),
+       tick = FALSE, line = -.5, cex.axis = .9)
+  mtext("Payroll employment  /  February 2020 = 100", side = 3,
+        adj = 0, line = .7, col = ink[1], font = 2)
+  matlines(seq_len(n), index, lwd = 2.8, col = ink, lty = c(1, 2, 1))
+  points(rep(n, 3), index[n, ], col = ink, pch = c(16, 17, 15))
+  text(n + 1.3, index[n, ], labels, adj = 0, col = ink, font = 2, cex = .92)
+  j <- which.min(index[, "72"])
+  text(j + 1.5, index[j, "72"], paste("May 2020 /", number(index[j, "72"], 1)),
+       adj = 0, col = ink[3], cex = .9)
+}
+draw_paths(index)
+```
+
+“All industries” refers to the industrial aggregate including unclassified businesses (00-91N). The other lines show health care and social assistance (62) and accommodation and food services (72). Each line ends in December 2024.
+
+## Date a crossing
+
+Find the lowest count from March through December 2020, taking the earliest month in a tie. After that low, record the first month at or above the benchmark. Then find the first **three consecutive months** meeting the same condition. We date that run at its start and confirm it in its third month.
+
+```{r}
+#| label: crossings
+#| code-summary: "Show R code for the return dates"
+selected <- paths[match(codes, paths$naics), ]
+date_or_none <- function(x) ifelse(is.na(x), "None", x)
+show_table(data.frame(Series = labels, First = date_or_none(selected$first),
+                      Start = date_or_none(selected$sustained),
+                      Confirmed = date_or_none(selected$confirmed)),
+           "Returns to the February 2020 level through December 2024")
+```
+
+```{r}
+#| label: check-run
+#| code-summary: "Show R code to verify the three-month run"
+gaps <- subset(panel, geo == "Canada" & naics == "00-91N" &
+                 month >= "2021-12" & month <= "2022-04")$employees - total$base
+stopifnot(gaps[1] >= 0, gaps[2] < 0, all(gaps[3:5] >= 0))
+alternative <- subset(results$recovery, naics == "00-91N" & reference == "avg2019")
+```
+
+In December 2021 the national count exceeded `r number(total$base)` by just `r number(gaps[1])`. January fell `r number(-gaps[2])` short. **February 2022** began the first qualifying run. The **April 2022** observation completes the run in this revised series. These are retrospective dates, and the estimates available in real time may have differed.
+
+Using the 2019 monthly average as the benchmark moves the start to `r alternative$sustained`. Requiring six months at or above the February 2020 level leaves the start at `r total$six_months`. Even a completed run allows later reversals. “None” means no qualifying return appeared by the end of the data.
+
+## Separate revisions from extra months
+
+The archived course extract ends in September 2024. Its later period has **57 months** starting in January 2020. Compare releases over the same dates first, then extend the revised series through December for **60 months**. Each column measures the percentage change from that release's 2015–2019 monthly mean. All months receive equal weight.
+
+```{r}
+#| label: releases
+#| code-summary: "Show R code for the release comparison"
+v <- results$replication
+industries <- c("11-33N" = "Goods", "41-91N" = "Services", "21" = "Mining, quarrying, oil and gas",
+                "23" = "Construction", "31-33" = "Manufacturing",
+                "48-49" = "Transport and warehousing", "62" = "Health care",
+                "72" = "Lodging and food")
+stopifnot(all(v$naics %in% names(industries)),
+          all(results$archival_welch$n_late == 57L))
+transport <- subset(v, naics == "48-49")
+show_table(data.frame(Industry = unname(industries[v$naics]),
+                      "Archive 57" = percent(v$original_pct),
+                      "Revised 57" = percent(v$revised_pct57),
+                      "Revised 60" = percent(v$revised_pct60), check.names = FALSE),
+           "Change in average monthly payrolls by release and later-period length")
+```
+
+Transportation and warehousing shows the largest revision. Over identical dates, the updated data add **`r number(transport$revision_pp, 2)` percentage points**. Including the final quarter adds another `r number(transport$extension_pp, 2)` points. Both calculations use unrounded means.
+
+## Check the uncertainty
+
+The archived Welch test treated months as independent. For the complete revised series, fit a constant plus an indicator for January 2020 onward. The indicator coefficient is the later mean minus the earlier mean. Removing these two means still leaves adjacent residuals strongly correlated.
+
+```{r}
+#| label: intervals
+#| code-summary: "Show R code for the uncertainty estimates"
+fit <- results$inference
+annual <- subset(fit, lag == 12)
+stopifnot(all(abs(annual$difference -
+  with(v, revised_late60 - revised_early)[match(annual$naics, v$naics)]) < 1e-6))
+bounds <- paste0("[", number(fit$lower), ", ", number(fit$upper), "]")
+show_table(data.frame(Sector = unname(industries[fit$naics]), Lag = fit$lag,
+                      SE = number(fit$se), "95% interval" = bounds, check.names = FALSE),
+           "Newey–West standard errors and intervals in employees, by maximum lag in months")
+```
+
+The lag-one residual correlations are `r number(annual$residual_lag1[1], 2)` for goods and `r number(annual$residual_lag1[2], 2)` for services. The estimated increases stay fixed at `r number(annual$difference[1])` and `r number(annual$difference[2])` employees. Both intervals exclude zero at six months and include it at 12 and 18 months.
+
+The Newey–West estimator allows unequal variance and serial correlation (HAC). We use Bartlett weights, a 120/118 adjustment and pointwise normal intervals. Approximate 95% coverage applies separately to each series and lag under a working model of constant period means and weak dependence. Sustained trends or a prolonged rebound can undermine those assumptions. These intervals do not measure survey sampling error. The calendar split supplies no counterfactual for a causal pandemic effect.
+
+## Sources and reproduction
+
+Statistics Canada [released the September 2024 figures](https://www150.statcan.gc.ca/n1/daily-quotidien/241128/dq241128b-eng.htm) on November 28, 2024. We use the [archive shared on Kaggle by Noeyislearning](https://www.kaggle.com/datasets/noeyislearning/employment-trends) on November 29, 2024. The revised observations use the [official table](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410022301) released on 2026-11-26. The last observation here is December 2024.
+
+Adapted from Statistics Canada, Table 14-10-0223-01, January 2015 to December 2024. This does not constitute an endorsement by Statistics Canada of this product.
+
+[Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence)
+
+Run `quarto render study.qmd --to html` from the repository root with R, knitr and rmarkdown installed. The folded code reads the two local extracts and recomputes every table and the figure offline.
