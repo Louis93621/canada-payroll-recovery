@@ -6,13 +6,13 @@
 
 [![Three paths after 2020. Health care ends 14.94% above its benchmark, the national aggregate 7.04% above and accommodation and food 2.83% below.](docs/overview.png)](docs/canada.pdf)
 
-**Explore offline.** Open [canada.html](docs/canada.html) on GitHub, use **Download raw file**, then open the saved file in a browser. The charts, data, scripts and Latin fonts travel with the file. Select **繁體中文** for Traditional Chinese. [See the Chinese preview](docs/overview-zh.png).
+**Explore offline.** Open [canada.html](docs/canada.html) on GitHub, use **Download raw file**, then open the saved file in a browser. The charts, data, scripts and Latin fonts travel with the file. Select **繁體中文** for Traditional Chinese; the report remembers the choice, and adding `#zh` to the address opens it in Chinese. [See the Chinese preview](docs/overview-zh.png).
 
-**繁體中文**　下載 [互動報告原始檔](docs/canada.html) 後用瀏覽器開啟，點選右上角「繁體中文」。拖曳時間軸查看職位數，切換復甦門檻，或比較各省及地區的增減幅度。
+**繁體中文**　下載 [互動報告原始檔](docs/canada.html) 後用瀏覽器開啟，點選右上角「繁體中文」，或在網址後加上 `#zh`。拖曳時間軸查看職位數，切換復甦門檻，或比較各省及地區的增減幅度。
 
 ## Why the date changes
 
-The national total passed its February 2020 level by just 6,329 jobs in December 2021 and fell 6,389 short the next month. Both index readings round to 100.0. The analysis uses unrounded counts. For each series it locates the low from March through December 2020, then looks for a completed run at or above the reference level.
+The national total passed its February 2020 level by just 6,329 jobs in December 2021 and fell 6,389 short the next month. Both index readings round to 100.0. The analysis uses unrounded counts. For each series it locates the low from March through December 2020, then looks for a completed run at or above the benchmark.
 
 | National series | Spring 2020 low vs. Feb 2020 | First return | First three-month run | Dec 2024 vs. Feb 2020 |
 | --- | ---: | --- | --- | ---: |
@@ -87,4 +87,4 @@ The [verification workflow](.github/workflows/verify.yml) rebuilds the five tabl
 
 ## Sources
 
-Adapted from Statistics Canada, [Table 14-10-0223-01](https://doi.org/10.25318/1410022301-eng), January 2015 to December 2024. This does not constitute an endorsement by Statistics Canada of this product. See the [source notes](docs/sources.md) for both release dates and reproduction notices. The offline report embeds [DM Sans](report/fonts/dm-sans-OFL.txt) and [Source Serif 4](report/fonts/source-serif-4-OFL.txt) under the SIL Open Font License.
+Adapted from Statistics Canada, [Table 14-10-0223-01](https://doi.org/10.25318/1410022301-eng), January 2015 to December 2024. This does not constitute an endorsement by Statistics Canada of this product. See the [source notes](docs/sources.md) for both release dates and reproduction notices. The offline report embeds [Besley](report/fonts/besley-OFL.txt), [Courier Prime](report/fonts/courier-prime-OFL.txt) and [Source Serif 4](report/fonts/source-serif-4-OFL.txt) under the SIL Open Font License.

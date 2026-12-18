@@ -20,6 +20,13 @@ NUMERIC = {
     "inference": "lag difference se lower upper residual_lag1",
 }
 
+# Self-hosted Latin subsets: variable files use "wght", static files list their weights.
+FONTS = {
+    "besley": ("wght",),
+    "courier-prime": ("400", "700"),
+    "source-serif-4": ("wght",),
+}
+
 
 def records(path):
     with path.open(encoding="utf-8", newline="") as stream:
@@ -54,11 +61,14 @@ def render():
         return (REPORT / name).read_text(encoding="utf-8").strip()
 
     css = read("style.css")
-    for family in ("dm-sans", "source-serif-4"):
-        font = REPORT / "fonts" / f"{family}-latin-wght-normal.woff2"
-        url = quote_from_bytes(font.read_bytes(), safe="")
+    for family, faces in FONTS.items():
+        for face in faces:
+            font = REPORT / "fonts" / f"{family}-latin-{face}-normal.woff2"
+            url = quote_from_bytes(font.read_bytes(), safe="")
+            placeholder = f"@{family}@" if face == "wght" else f"@{family}-{face}@"
+            css = css.replace(placeholder, url)
         license_text = read(f"fonts/{family}-OFL.txt")
-        css = f"/* {family}\n{license_text} */\n" + css.replace(f"@{family}@", url)
+        css = f"/* {family}\n{license_text} */\n" + css
     return (
         read("index.html")
         .replace("@style@", css)

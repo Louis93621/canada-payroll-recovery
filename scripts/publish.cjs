@@ -7,7 +7,7 @@ const {chromium} = require('playwright-core');
 async function publish() {
   const browser = await chromium.launch({executablePath: process.env.CHROME_PATH || '/usr/bin/chromium'});
   try {
-    const page = await browser.newPage({viewport: {width: 1440, height: 990}, deviceScaleFactor: 1});
+    const page = await browser.newPage({viewport: {width: 1440, height: 1080}, deviceScaleFactor: 1, reducedMotion: 'reduce'});
     const url = 'https://study.test/';
     await page.route('**/*', route => route.request().url() === url
       ? route.fulfill({path: path.resolve('docs/canada.html'), contentType: 'text/html; charset=utf-8'})

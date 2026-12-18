@@ -161,7 +161,7 @@ async function check() {
     assert.deepEqual(await page.evaluate(async () => {
       await document.fonts.ready;
       return Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family).sort();
-    }), ['DM', 'SourceSerif']);
+    }), ['Besley', 'CourierPrime', 'CourierPrime', 'SourceSerif']);
     for (const language of ['en', 'zh-Hant']) {
       assert.equal(await page.locator('html').getAttribute('lang'), language);
       await checkControls(page, language === 'zh-Hant');
