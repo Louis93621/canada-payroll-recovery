@@ -2,13 +2,13 @@
 
 **When did Canadian payroll employment recover, and which industries were still behind?** In December 2024, Canada had **1,203,603 more payroll jobs** than in February 2020. Accommodation and food services still had **37,970 fewer**. Only four of the 13 provinces and territories were above that sector’s February 2020 level at year-end.
 
-[English PDF](docs/canada.pdf) · [繁體中文 PDF](docs/canada-zh.pdf) · [Interactive report](docs/canada.html) · [Methods notebook](study.qmd) · [Data and sources](docs/sources.md)
+[English PDF](docs/canada.pdf) · [繁體中文 PDF](docs/canada-zh.pdf) · [Interactive report](https://louis93621.github.io/canada-payroll-recovery/) · [互動報告](https://louis93621.github.io/canada-payroll-recovery/#zh) · [Methods notebook](study.qmd) · [Data and sources](docs/sources.md)
 
-[![Three paths after 2020. Health care ends 14.94% above its benchmark, the national aggregate 7.04% above and accommodation and food 2.83% below.](docs/overview.png)](docs/canada.pdf)
+[![Three paths after 2020. Health care ends 14.94% above its benchmark, the national aggregate 7.04% above and accommodation and food 2.83% below.](docs/overview.png)](https://louis93621.github.io/canada-payroll-recovery/)
 
-**Explore offline.** Open [canada.html](docs/canada.html) on GitHub, use **Download raw file**, then open the saved file in a browser. The charts, data, scripts and Latin fonts travel with the file. Select **繁體中文** for Traditional Chinese; the report remembers the choice, and adding `#zh` to the address opens it in Chinese. [See the Chinese preview](docs/overview-zh.png).
+**Explore online or offline.** The [interactive report](https://louis93621.github.io/canada-payroll-recovery/) opens in any browser. Select **繁體中文** for Traditional Chinese; the report remembers the choice, and adding `#zh` to the address [opens it in Chinese](https://louis93621.github.io/canada-payroll-recovery/#zh). To keep a copy, open [canada.html](docs/canada.html) on GitHub, use **Download raw file**, then open the saved file in a browser. The charts, data, scripts and Latin fonts travel with the file. [See the Chinese preview](docs/overview-zh.png).
 
-**繁體中文**　下載 [互動報告原始檔](docs/canada.html) 後用瀏覽器開啟，點選右上角「繁體中文」，或在網址後加上 `#zh`。拖曳時間軸查看職位數，切換復甦門檻，或比較各省及地區的增減幅度。
+**繁體中文**　直接開啟[線上互動報告中文版](https://louis93621.github.io/canada-payroll-recovery/#zh)；在英文版中可點選右上角「繁體中文」，或在網址後加上 `#zh`。離線使用請下載 [互動報告原始檔](docs/canada.html) 後用瀏覽器開啟。拖曳時間軸查看職位數，切換復甦門檻，或比較各省及地區的增減幅度。
 
 ## Why the date changes
 
@@ -83,7 +83,7 @@ node scripts/check.cjs
 node scripts/publish.cjs
 ```
 
-The [verification workflow](.github/workflows/verify.yml) rebuilds the five tables and offline report, checks them against the published copies, exercises the report in Chrome and renders the notebook. Its `canada-payroll-study` download includes the rendered appendix. PDF timestamps and installed CJK fonts can vary between systems.
+The [verification workflow](.github/workflows/verify.yml) rebuilds the five tables and offline report, checks them against the published copies, exercises the report in Chrome and renders the notebook. Its `canada-payroll-study` download includes the rendered appendix. The [publishing workflow](.github/workflows/pages.yml) serves the report and its two PDFs at [louis93621.github.io/canada-payroll-recovery](https://louis93621.github.io/canada-payroll-recovery/) whenever they change on main. PDF timestamps and installed CJK fonts can vary between systems.
 
 ## Sources
 

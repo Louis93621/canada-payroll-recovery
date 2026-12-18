@@ -1,0 +1,54 @@
+name: Publish Canadian payroll report
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/canada.html
+      - docs/canada.pdf
+      - docs/canada-zh.pdf
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Configure the report site
+        uses: actions/configure-pages@v6
+      - name: Assemble the report site
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir -p "$site"
+          cp docs/canada.html "$site/index.html"
+          cp docs/canada.pdf docs/canada-zh.pdf "$site/"
+          ls -l "$site"
+      - name: Upload the report site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the report
+        id: deployment
+        uses: actions/deploy-pages@v5
